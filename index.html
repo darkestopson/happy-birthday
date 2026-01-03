@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Sanskriti</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #fde68a, #f472b6, #a78bfa);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #1f2933;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(18px);
+            border-radius: 26px;
+            padding: 42px 34px;
+            max-width: 760px;
+            width: 92%;
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            animation: fadeUp 1.2s ease;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        h1 span {
+            color: #db2777;
+        }
+
+        .date {
+            margin-top: 10px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #4b5563;
+        }
+
+        .divider {
+            width: 90px;
+            height: 4px;
+            background: linear-gradient(to right, #db2777, #7c3aed);
+            margin: 26px auto;
+            border-radius: 10px;
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #1f2937;
+        }
+
+        .message strong {
+            color: #7c3aed;
+            font-weight: 500;
+        }
+
+        .signature {
+            margin-top: 32px;
+            font-size: 16px;
+            font-style: italic;
+            color: #374151;
+        }
+
+        .signature span {
+            font-weight: 600;
+            color: #db2777;
+        }
+
+        .music-btn {
+            margin-top: 26px;
+            padding: 12px 22px;
+            font-size: 15px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #db2777, #7c3aed);
+            color: #ffffff;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .music-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Floating elements */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) scale(0.8);
+                opacity: 0;
+            }
+            20% { opacity: 0.8; }
+            to {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 36px; }
+            .message { font-size: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Background Music (royalty-free classical style placeholder) -->
+<audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0b7d7d6f3b.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Happy Birthday <span>Sanskriti</span> 🎉</h1>
+    <div class="date">3<sup>rd</sup> January 2026</div>
+
+    <div class="divider"></div>
+
+    <div class="message">
+        Today is special, not just because it’s your birthday,
+        but because it celebrates someone who truly means a lot to me.
+        <br><br>
+        Sanskriti, you have a way of making things feel lighter,
+        conversations feel warmer, and moments feel meaningful.
+        Your presence matters more than you probably realize.
+        <br><br>
+        I want you to know that to <strong>me</strong>,
+        you are not just special, you are irreplaceable in your own quiet,
+        beautiful way.
+        <br><br>
+        May this year bring you happiness that stays,
+        confidence that grows, and moments that remind you
+        how deeply valued you are.
+    </div>
+
+    <div class="signature">
+        With heartfelt wishes,<br>
+        <span>— Prabhat</span>
+    </div>
+
+    <!-- <button class="music-btn" onclick="playMusic()">Play Birthday Music 🎶</button> -->
+</div>
+
+<script>
+    // Play music on user interaction
+    function playMusic() {
+        const music = document.getElementById("bg-music");
+        music.play();
+    }
+
+    // Floating hearts and sparkles
+    const elements = ["💖", "💜", "✨", "🎈", "🌸"];
+
+    function createFloating() {
+        const el = document.createElement("div");
+        el.className = "heart";
+        el.textContent = elements[Math.floor(Math.random() * elements.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (4 + Math.random() * 4) + "s";
+        el.style.fontSize = (16 + Math.random() * 22) + "px";
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), 8000);
+    }
+
+    setInterval(createFloating, 500);
+</script>
+
+</body>
+</html>
